@@ -1,6 +1,14 @@
 # CivicPulse -  Frontend
 
-This is the citizen-facing React + Tailwind prototype for the CivicPulse hackathon. It intentionally contains no backend implementation.
+This is the citizen-facing React + Tailwind prototype for the CivicPulse hackathon. It has a local Express email-verification service, browser-stored demo reports, and seeded community examples; it is not connected to a city service or production database.
+
+## Hosted preview
+
+There is no public GitHub Pages demo. Static Pages cannot run the Express verification service, and sending verification codes requires private SMTP credentials. Use the [local setup](#run-locally) and [email verification setup](#email-verification) to test those flows without publishing credentials. Reports created in the prototype stay in the current browser.
+
+## FoodLabel Lens
+
+The separate [FoodLabel Lens repository](https://github.com/broyadav780-netizen/foodlabel-lens) has a [hosted manual-entry demo](https://broyadav780-netizen.github.io/foodlabel-lens/). It uses sample or user-entered nutrition values only; image upload, OCR, ingredient/allergen extraction, and AI analysis are not available.
 
 ## Included scope
 
