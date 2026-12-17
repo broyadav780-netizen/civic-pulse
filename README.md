@@ -1,40 +1,45 @@
-# CivicPulse -  Frontend
+# CivicPulse
 
-This is the citizen-facing React + Tailwind prototype for the CivicPulse hackathon. It intentionally contains no backend implementation.
+Responsive citizen portal prototype for reporting and tracking civic issues.
 
-## Included scope
+**Try the public demo on a phone or laptop:** [Open CivicPulse](https://broyadav780-netizen.github.io/civic-pulse/#/)
+The GitHub Pages demo uses seeded sample reports and a demo citizen account. No email is sent, and reports are not sent to a city service. Changes exist only in the current browser session.
 
-- Citizen Home, Report Issue, My Reports, and Issue Details routes
-- Responsive navigation, issue cards, badges, modal, loading and error states
-- Mock-first report flow with seeded JSON
-- A single API seam in `src/services/issuesApi.js`
+## Features
+
+- Responsive citizen home, report form, report list, and issue detail views
+- Searchable navigation, issue status and priority badges, and progress timelines
+- Sample data with an in-memory API seam in `src/services/issuesApi.js`
+- Optional local server flow for email verification using SMTP
+- Hash-based routing for the public GitHub Pages demo; normal browser routing in local development
+
+This is a prototype. The server keeps accounts and verification codes in memory, and the demo's citizen identity is only a local UI convenience. Do not enter sensitive or real resident information. The report classification and priority shown in seeded data are illustrative; no AI model, identity provider, database, or city service is connected.
 
 ## Run locally
 
-1. Install Node.js 20 or later.
-2. Open a terminal in this folder.
-3. Run `npm install`.
-4. Run `npm run dev` and open the URL Vite prints (usually `http://localhost:5173`).
-5. For a production check, run `npm run build`.
+Requires Node.js 22 or newer and pnpm 10.5.2.
 
-## Email verification
+```sh
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-Registration now creates an unverified account and sends a six-digit verification code. The code is hashed in the server's temporary cache, expires after 10 minutes, permits five attempts, and is removed after successful verification. A fresh code can be requested once per minute. Unverified accounts cannot sign in or access protected pages.
+Open the local URL printed by Vite. For the SMTP account flow, configure the values in `.env.example`, then run `pnpm server` in another terminal. The SMTP server is optional and is not used by the public demo.
 
-1. Copy `.env.example` to `.env` and fill in a Gmail address plus a Gmail App Password (or your SMTP provider settings).
-2. Run `npm install`.
-3. In one terminal run `npm run server`; in another run `npm run dev`.
+## Build
 
-The prototype uses an in-memory server cache because no database or Redis service exists in this repository. It intentionally does not persist OTPs to disk; for a multi-instance deployment, replace `pendingOtps` with Redis and replace the in-memory `users` map with the application's database.
+```sh
+pnpm build
+GITHUB_PAGES=true VITE_CIVICPULSE_DEMO=true pnpm build
+```
 
-## Backend handoff
+The second command checks the GitHub Pages build mode. GitHub Actions deploys the `dist/` output when changes reach `main`.
 
-Once the API contract is stable, replace the three methods in `src/services/issuesApi.js` (`list`, `getById`, `create`) with `fetch` calls. Preserve the returned issue shape used in `src/mock/issues.json`; all pages will then use the real API without component changes.
+## Project structure
 
-Suggested contract:
-
-- `GET /issues` -> `Issue[]`
-- `GET /issues/:id` -> `Issue`
-- `POST /issues` -> created `Issue`
-
-Required fields: `id`, `title`, `category`, `status`, `priority`, `createdAt`, `location`, `description`, `image`, `similarReports`, and `timeline`.
+- `src/pages/`: citizen-facing routes
+- `src/services/issuesApi.js`: mock service boundary for issue data
+- `src/mock/issues.json`: illustrative issue records
+- `server/index.js`: optional SMTP-backed email-verification prototype
+- `.github/workflows/`: build and Pages deployment workflows
