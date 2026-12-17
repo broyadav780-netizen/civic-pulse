@@ -3,17 +3,20 @@
 Responsive citizen portal prototype for reporting and tracking civic issues.
 
 **Try the public demo on a phone or laptop:** [Open CivicPulse](https://broyadav780-netizen.github.io/civic-pulse/#/)
-The GitHub Pages demo uses seeded sample reports and a demo citizen account. No email is sent, and reports are not sent to a city service. Changes exist only in the current browser session.
+The GitHub Pages demo uses seeded example reports and a demo citizen account. New reports are saved in browser storage on the current device, scoped to the local demo identity, and remain after refresh. They do not sync to another browser or device. No email is sent and reports are not sent to a city service.
 
 ## Features
 
-- Responsive citizen home, report form, report list, and issue detail views
-- Searchable navigation, issue status and priority badges, and progress timelines
-- Sample data with an in-memory API seam in `src/services/issuesApi.js`
+- Responsive citizen home, report form, private report list, and report detail views
+- Browser-persisted reports with identity scoping and cross-tab list refresh
+- Optional photo selection with image resizing before local storage
+- Input validation, character guidance, accessible status messages, and empty states
+- Clearly labeled sample issues that stay separate from citizen submissions
+- Local repository adapter in `src/services/issuesApi.js`, ready to replace with a durable API
 - Optional local server flow for email verification using SMTP
 - Hash-based routing for the public GitHub Pages demo; normal browser routing in local development
 
-This is a prototype. The server keeps accounts and verification codes in memory, and the demo's citizen identity is only a local UI convenience. Do not enter sensitive or real resident information. The report classification and priority shown in seeded data are illustrative; no AI model, identity provider, database, or city service is connected.
+This is a prototype. The optional server keeps accounts and verification codes in memory. The public demo identity is only a local UI convenience, and browser data can be lost if site storage is cleared. Do not enter sensitive or real resident information. Sample classification and priority are illustrative; a new report is left unassigned. No AI model, identity provider, durable database, or city service is connected.
 
 ## Run locally
 

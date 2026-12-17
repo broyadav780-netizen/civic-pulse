@@ -116,11 +116,11 @@ export default function Login() {
       <h1>Your voice, tied to a real citizen account.</h1>
       <p>Verified email keeps every report accountable, makes follow-up possible, and gives you one trusted place to track civic action.</p>
       <div className="trust-list">
-        <p><BadgeCheck size={18}/> Reports are linked to a verified account</p>
-        <p><ShieldCheck size={18}/> Updates reach the right person</p>
-        <p><LockKeyhole size={18}/> Your details stay private from the public</p>
+        <p><BadgeCheck size={18}/> {demoMode ? 'A demo identity keeps reports separated in this browser' : 'Reports are linked to a verified account'}</p>
+        <p><ShieldCheck size={18}/> {demoMode ? 'No report is sent to a city service' : 'Updates reach the right person'}</p>
+        <p><LockKeyhole size={18}/> {demoMode ? 'Your report data stays on this device' : 'Your details stay private from the public'}</p>
       </div>
-      {demoMode && <p className="form-notice" role="status">Public demo: sample accounts and reports stay in this browser session. No email is sent.</p>}
+      {demoMode && <p className="form-notice" role="status">Public demo: reports are stored in this browser on this device. Demo access does not verify an identity or contact city services.</p>}
     </div>
     <div className="auth-card">
       <div className="ticket-strip"/>
